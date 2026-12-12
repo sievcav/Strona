@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080910">
+<meta name="description" content="SiewcaV – gaming, gameplay, TikTok i gamingowa społeczność.">
+<title>SiewcaV | Official Creator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080910;
+  --panel:#10121e;
+  --purple:#9565ff;
+  --blue:#36c9ff;
+  --text:#f5f5ff;
+  --muted:#9295a9;
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 15% 15%,#6633ff20,transparent 40%),
+    radial-gradient(ellipse at 85% 50%,#008cff13,transparent 40%);
+}
+a {color:inherit;text-decoration:none}
+.container {width:min(1120px,90%);margin:auto}
+
+/* NAVIGATION */
+nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff0d;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#080910d9;
+  backdrop-filter:blur(18px);
+}
+.logo {font-weight:900;font-size:23px;letter-spacing:-1px}
+.logo span {color:var(--purple)}
+.nav-links {display:flex;gap:30px;color:var(--muted);font-size:13px}
+.nav-links a:hover {color:white}
+.nav-button {
+  background:linear-gradient(110deg,var(--purple),#6255ff);
+  padding:12px 19px;border-radius:10px;
+  font-size:12px;font-weight:800;
+  box-shadow:0 0 25px #9565ff35;
+}
+.menu {display:none;background:none;border:0;color:white;font-size:26px}
+
+/* HERO */
+.hero {
+  min-height:650px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  padding:100px 0 90px;
+}
+.tag {
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid #9565ff55;
+  background:#9565ff12;
+  padding:9px 16px;border-radius:50px;
+  color:#c6aaff;font-size:11px;
+  letter-spacing:2px;font-weight:800;
+}
+.dot {
+  width:7px;height:7px;background:#a77bff;
+  border-radius:50%;box-shadow:0 0 12px #a77bff;
+}
+.hero h1 {
+  font-size:clamp(65px,12vw,135px);
+  font-weight:900;letter-spacing:-9px;
+  line-height:1.08;margin:30px 0 18px;
+  background:linear-gradient(120deg,#fff 20%,#bca1ff 55%,#44caff);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float {
+  50% {transform:translateY(-8px)}
+}
+.hero p {
+  color:var(--muted);max-width:570px;
+  line-height:1.8;font-size:15px;
+}
+.hero-buttons {
+  display:flex;gap:13px;justify-content:center;
+  margin-top:35px;flex-wrap:wrap;
+}
+.btn {
+  padding:16px 25px;border-radius:11px;
+  font-size:13px;font-weight:800;
+  transition:.25s;display:inline-flex;
+  align-items:center;gap:9px;
+}
+.btn:hover {transform:translateY(-4px)}
+.primary {
+  background:linear-gradient(110deg,var(--purple),#6557ff);
+  box-shadow:0 8px 30px #9565ff35;
+}
+.secondary {border:1px solid #ffffff25;background:#ffffff08}
+.hero-bottom {
+  position:absolute;bottom:25px;
+  color:#66697b;font-size:10px;letter-spacing:3px;
+}
+
+/* SECTION */
+section {padding:100px 0}
+.section-label {
+  color:var(--purple);font-size:11px;
+  font-weight:900;letter-spacing:3px;
+  margin-bottom:13px;
+}
+.section-title {
+  font-size:clamp(32px,5vw,48px);
+  font-weight:900;letter-spacing:-2px;
+}
+.section-desc {
+  color:var(--muted);font-size:14px;
+  line-height:1.8;margin-top:12px;
+}
+.center {text-align:center}
+
+/* ABOUT */
+.about-grid {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:55px;align-items:center;margin-top:45px;
+}
+.about-box {
+  background:linear-gradient(145deg,#17152a,#10121e);
+  border:1px solid #ffffff12;
+  border-radius:20px;padding:35px;
+  min-height:260px;position:relative;overflow:hidden;
+}
+.about-box::after {
+  content:"SV";position:absolute;right:-5px;bottom:-45px;
+  font-size:180px;font-weight:900;color:#ffffff06;
+}
+.about-box h3 {font-size:25px;margin-bottom:15px}
+.about-box p {color:var(--muted);line-height:1.9;font-size:14px}
+.about-points {display:grid;gap:20px}
+.point {display:flex;gap:15px;align-items:flex-start}
+.point-icon {
+  width:44px;height:44px;flex-shrink:0;
+  display:grid;place-items:center;
+  border-radius:12px;background:#9565ff1c;font-size:20px;
+}
+.point h4 {font-size:14px;margin-bottom:6px}
+.point p {font-size:12px;color:var(--muted);line-height:1.7}
+
+/* GAMES */
+.games {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-top:40px;
+}
+.game {
+  min-height:190px;padding:24px;
+  border:1px solid #ffffff12;
+  border-radius:17px;background:var(--panel);
+  transition:.3s;position:relative;overflow:hidden;
+}
+.game:hover {
+  transform:translateY(-7px);
+  border-color:#9565ff80;
+  box-shadow:0 12px 35px #9565ff12;
+}
+.game-icon {font-size:33px;margin-bottom:22px}
+.game h3 {font-size:17px;margin-bottom:8px}
+.game p {font-size:11px;color:var(--muted);line-height:1.6}
+
+/* TIKTOK */
+.tiktok-box {
+  margin-top:40px;
+  border:1px solid #9565ff55;
+  border-radius:23px;padding:55px 25px;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 100%,#9565ff25,transparent 65%),#10121e;
+}
+.tiktok-icon {font-size:55px;margin-bottom:20px}
+.tiktok-box h3 {font-size:32px;font-weight:900;margin-bottom:12px}
+.tiktok-box p {color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:25px}
+
+/* VIDEOS */
+.video-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:40px;
+}
+.video {
+  border:1px solid #ffffff12;border-radius:17px;
+  background:var(--panel);padding:25px;
+  min-height:160px;transition:.3s;
+}
+.video:hover {border-color:#9565ff70;transform:translateY(-5px)}
+.video span {font-size:25px}
+.video h3 {font-size:16px;margin:17px 0 7px}
+.video p {font-size:12px;color:var(--muted);line-height:1.7}
+
+/* FOOTER */
+footer {
+  padding:35px 0;border-top:1px solid #ffffff12;
+  color:var(--muted);font-size:11px;
+}
+.footer-inner {
+  display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;align-items:center;
+}
+.footer-logo {font-weight:900;font-size:18px;color:white}
+.footer-logo span {color:var(--purple)}
+
+.reveal {
+  opacity:0;transform:translateY(25px);
+  transition:opacity .7s,transform .7s;
+}
+.reveal.show {opacity:1;transform:translateY(0)}
+
+@media(max-width:750px) {
+  .nav-links {
+    display:none;position:absolute;top:76px;left:0;right:0;
+    background:#10121e;padding:25px;
+    flex-direction:column;gap:22px;
+  }
+  .nav-links.open {display:flex}
+  .menu {display:block}
+  .nav-button {display:none}
+  .hero {min-height:570px}
+  .hero h1 {letter-spacing:-5px}
+  .about-grid {grid-template-columns:1fr;gap:25px}
+  .games {grid-template-columns:repeat(2,1fr)}
+  .video-grid {grid-template-columns:1fr}
+  section {padding:75px 0}
+}
+@media(max-width:390px) {
+  .games {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:90%">
+  <a class="logo" href="#home">SIEWCA<span>V</span>.</a>
+  <div class="nav-links" id="navLinks">
+   <a href="#home">START</a>
+   <a href="#about">O MNIE</a>
+   <a href="#games">GRY</a>
+   <a href="#videos">MATERIAŁY</a>
+   <a href="#contact">KONTAKT</a>
+  </div>
+  <a class="nav-button" href="https://www.tiktok.com/@sievcav" target="_blank">OBSERWUJ ↗</a>
+  <button class="menu" id="menu">☰</button>
+ </div>
+</nav>
+
+<main>
+<section class="hero container" id="home">
+ <div class="tag"><span class="dot"></span> OFFICIAL CREATOR WEBSITE</div>
+ <h1>SIEWCAV<span style="color:#9565ff">.</span></h1>
+ <p>
+  Gaming, rozrywka i masa gamingowych przygód.
+  Jestem SiewcaV – tworzę materiały, gram i dzielę się
+  tym, co sprawia mi największą frajdę.
+ </p>
+ <div class="hero-buttons">
+  <a class="btn primary" href="https://www.tiktok.com/@sievcav" target="_blank">♪ MÓJ TIKTOK ↗</a>
+  <a class="btn secondary" href="#about">POZNAJ MNIE ↓</a>
+ </div>
+ <div class="hero-bottom">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-label reveal">01 / KIM JESTEM?</div>
+  <div class="about-grid">
+   <div class="about-box reveal">
+    <h3>Hej, tu SiewcaV! 👋</h3>
+    <p>
+     Witam na mojej oficjalnej stronie!
+     Jestem twórcą internetowym, który uwielbia gry,
+     nagrywanie i tworzenie nowych rzeczy.
+     Na moich profilach znajdziesz gamingowe materiały,
+     ciekawe momenty i rozrywkę.
+     <br><br>
+     To dopiero początek. Lecimy po więcej! 🚀
+    </p>
+   </div>
+   <div class="about-points">
+    <div class="point reveal">
+     <div class="point-icon">🎬</div>
+     <div><h4>Tworzenie materiałów</h4><p>Nagrywam, montuję i publikuję własne filmy.</p></div>
+    </div>
+    <div class="point reveal">
+     <div class="point-icon">🎮</div>
+     <div><h4>Gaming</h4><p>Gry, gameplaye i ciekawe przygody.</p></div>
+    </div>
+    <div class="point reveal">
+     <div class="point-icon">🚀</div>
+     <div><h4>Ciągły rozwój</h4><p>Nowe pomysły, nowe materiały i kolejne cele.</p></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="games">
+ <div class="container">
+  <div class="section-label reveal">02 / MOJE ŚWIATY</div>
+  <div class="section-title reveal">W CO GRAM? 🎮</div>
+  <p class="section-desc reveal">To właśnie w tych grach powstają moje materiały.</p>
+  <div class="games">
+   <div class="game reveal">
+    <div class="game-icon">🚜</div>
+    <h3>Farming Simulator</h3>
+    <p>Rolnictwo, maszyny i testy modyfikacji.</p>
+   </div>
+   <div class="game reveal">
+    <div class="game-icon">🚓</div>
+    <h3>ER:LC</h3>
+    <p>Roleplay, akcje i policyjne przygody.</p>
+   </div>
+   <div class="game reveal">
+    <div class="game-icon">🚛</div>
+    <h3>Euro Truck Simulator</h3>
+    <p>Trasy, ciężarówki i podróże.</p>
+   </div>
+   <div class="game reveal">
+    <div class="game-icon">🧱</div>
+    <h3>Roblox</h3>
+    <p>Gry, projekty i własne pomysły.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="videos">
+ <div class="container">
+  <div class="section-label reveal">03 / CONTENT</div>
+  <div class="section-title reveal">CO ZNAJDZIESZ NA MOIM PROFILU?</div>
+  <div class="video-grid">
+   <div class="video reveal">
+    <span>🎥</span>
+    <h3>Gaming</h3>
+    <p>Gameplaye, ciekawe sytuacje i najlepsze momenty z gier.</p>
+   </div>
+   <div class="video reveal">
+    <span>⚡</span>
+    <h3>Testy i wyzwania</h3>
+    <p>Sprawdzam różne rzeczy i szukam nowych pomysłów.</p>
+   </div>
+   <div class="video reveal">
+    <span>😂</span>
+    <h3>Rozrywka</h3>
+    <p>Luźne materiały, humor i gamingowe akcje.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="tiktok-box reveal">
+   <div class="tiktok-icon">♪</div>
+   <h3>WIDZIMY SIĘ NA TIKTOKU!</h3>
+   <p>
+    Nie przegap kolejnych materiałów.<br>
+    Wpadnij na mój profil i zostań na dłużej!
+   </p>
+   <a class="btn primary" href="https://www.tiktok.com/@sievcav" target="_blank">
+    ODWIEDŹ @SIEVCAV ↗
+   </a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div class="footer-logo">SIEWCA<span>V</span>.</div>
+  <div>© <span id="year"></span> SiewcaV. Wszelkie prawa zastrzeżone.</div>
+  <a href="https://www.tiktok.com/@sievcav" target="_blank">TIKTOK ↗</a>
+ </div>
+</footer>
+
+<script>
+const menu = document.getElementById('menu');
+const links = document.getElementById('navLinks');
+
+menu.addEventListener('click', () => {
+  links.classList.toggle('open');
+  menu.textContent = links.classList.contains('open') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    links.classList.remove('open');
+    menu.textContent = '☰';
+  });
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
